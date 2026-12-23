@@ -25,6 +25,13 @@ Cole isto junto com o arquivo .zip:
 Mande o link já com o nome da loja dele: `?loja=Nome da Loja&cor=0f5c8c&zap=5581900000000`.
 Cores aceitas: `d8421f`, `0f5c8c`, `14684a`, `8c1f35`, `5b3a8a`, `3d4247`. O botão "Copiar link com esta marca", em Painel, Minha loja, monta o link sozinho.
 
+## Área do lojista
+
+Fica fora da página de compra. Entra pelo ícone de loja no topo ou pelo link do rodapé, ou direto por estes endereços:
+
+- `/#lojista`: prévia do site com o nome e a cor da loja, resumo do painel e o seu WhatsApp.
+- `/#painel`: abre o painel do dono direto.
+
 ## Onde mudar cada coisa
 
 | O que mudar | Onde |
