@@ -31,6 +31,7 @@ Cores aceitas: `d8421f`, `0f5c8c`, `14684a`, `8c1f35`, `5b3a8a`, `3d4247`. O bot
 |---|---|
 | Seu WhatsApp de vendedor | `VENDEDOR` no começo do `site.js`. É o número do botão "Quero para a minha loja" |
 | Nome, cor, WhatsApp e endereço da loja | Painel do dono, Minha loja |
+| Cadastrar, editar e apagar carro, com fotos | Painel do dono, Estoque, Cadastrar carro |
 | Preço e situação dos carros | Painel do dono, Estoque |
 | Entrada mínima, juros e tarifas | `MIN`, `TX` e `CU` no começo do `site.js`. Os textos com 1,97% e 20% ficam no `index.html` |
 | Versão, ano, motor, final da placa, itens e dias no pátio | `EX` no `site.js` (são dados de exemplo) |
@@ -50,9 +51,9 @@ Fontes: juros da série 25471 do Banco Central (outubro de 2026); IOF do Decreto
 ## O que ainda é demonstração
 
 - Loja, preços, quilometragens, itens, dias no pátio e clientes marcados como exemplo são fictícios.
-- Tudo fica salvo no navegador de quem usa (`localStorage`, chave `marezia2`). Pedidos, preços e etapas **não passam de um aparelho para outro**.
+- Tudo fica salvo no navegador de quem usa (`localStorage`, chave `marezia2`; carros cadastrados e fotos, no IndexedDB `marezia-carros`). Pedidos, preços e etapas **não passam de um aparelho para outro**.
 - O painel abre sem senha.
-- Para uma loja real, faltam: banco de dados, login do dono, envio de fotos pelo painel e aviso de pedido novo.
+- Para uma loja real, faltam: banco de dados, login do dono, fotos guardadas no servidor e aviso de pedido novo.
 
 ## Créditos que precisam continuar no site
 
