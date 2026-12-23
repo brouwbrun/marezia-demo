@@ -33,7 +33,7 @@ Cores aceitas: `d8421f`, `0f5c8c`, `14684a`, `8c1f35`, `5b3a8a`, `3d4247`. O bot
 | Nome, cor, WhatsApp e endereço da loja | Painel do dono, Minha loja |
 | Preço e situação dos carros | Painel do dono, Estoque |
 | Entrada mínima, juros e tarifas | `MIN`, `TX` e `CU` no começo do `site.js`. Os textos com 1,97% e 20% ficam no `index.html` |
-| Itens e dias no pátio de cada carro | `EX` no `site.js` (são dados de exemplo) |
+| Versão, ano, motor, final da placa, itens e dias no pátio | `EX` no `site.js` (são dados de exemplo) |
 | Dados e fotos dos carros | Cada `<article class="cd">` do `index.html` |
 
 ## Como a parcela é calculada
