@@ -39,6 +39,7 @@ Fica fora da página de compra. Entra pelo ícone de loja no topo ou pelo link d
 | Seu WhatsApp de vendedor | `VENDEDOR` no começo do `site.js`. É o número do botão "Quero para a minha loja" |
 | Nome, cor, WhatsApp e endereço da loja | Painel do dono, Minha loja |
 | Cadastrar, editar e apagar carro, com fotos | Painel do dono, Estoque, Cadastrar carro |
+| Valor do sinal e prazo da reserva | Painel do dono, Minha loja. O carro só fica reservado depois de "Recebi o sinal" |
 | Preço e situação dos carros | Painel do dono, Estoque |
 | Entrada mínima, juros e tarifas | `MIN`, `TX` e `CU` no começo do `site.js`. Os textos com 1,97% e 20% ficam no `index.html` |
 | Versão, ano, motor, final da placa, itens e dias no pátio | `EX` no `site.js` (são dados de exemplo) |
