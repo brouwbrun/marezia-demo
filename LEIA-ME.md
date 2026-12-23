@@ -33,7 +33,7 @@ Cores aceitas: `d8421f`, `0f5c8c`, `14684a`, `8c1f35`, `5b3a8a`, `3d4247`. O bot
 | Nome, cor, WhatsApp e endereço da loja | Painel do dono, Minha loja |
 | Preço e situação dos carros | Painel do dono, Estoque |
 | Entrada mínima, juros e tarifas | `MIN`, `TX` e `CU` no começo do `site.js`. Os textos com 1,97% e 20% ficam no `index.html` |
-| Histórico e itens de cada carro | `EX` no `site.js` (são dados de exemplo) |
+| Itens e dias no pátio de cada carro | `EX` no `site.js` (são dados de exemplo) |
 | Dados e fotos dos carros | Cada `<article class="cd">` do `index.html` |
 
 ## Como a parcela é calculada
@@ -49,7 +49,7 @@ Fontes: juros da série 25471 do Banco Central (outubro de 2026); IOF do Decreto
 
 ## O que ainda é demonstração
 
-- Loja, preços, quilometragens, laudos, itens, dias no pátio e clientes marcados como exemplo são fictícios.
+- Loja, preços, quilometragens, itens, dias no pátio e clientes marcados como exemplo são fictícios.
 - Tudo fica salvo no navegador de quem usa (`localStorage`, chave `marezia2`). Pedidos, preços e etapas **não passam de um aparelho para outro**.
 - O painel abre sem senha.
 - Para uma loja real, faltam: banco de dados, login do dono, envio de fotos pelo painel e aviso de pedido novo.

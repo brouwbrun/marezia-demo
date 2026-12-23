@@ -4,9 +4,9 @@ const VENDEDOR='5581999490172'; /* WhatsApp de quem vende este site, com DDI e D
 const TX=1.97;     /* juros ao mês, média do Banco Central */
 const MIN=.2;      /* entrada mínima: .2 = 20% do valor do carro */
 const CU={cad:1199,ava:479,reg:400,seg:0}; /* tarifas do contrato */
-/* histórico e itens de exemplo de cada carro: d = donos, r = revisões, p = dias no pátio, i = itens */
+/* dados de exemplo de cada carro: p = dias no pátio, i = itens */
 const IT=['Ar-condicionado','Direção assistida','Vidros e travas elétricos'],EX={
-kicks:{d:1,r:4,p:18,i:['Central multimídia','Câmera de ré']},hb20:{d:1,r:3,p:9,i:['Central multimídia','Câmera de ré']},kwid:{d:1,r:3,p:34,i:['Central multimídia']},fastback:{d:1,r:3,p:22,i:['Central multimídia','Câmera de ré']},polo:{d:1,r:3,p:12,i:['Som com Bluetooth']},corolla:{d:2,r:6,p:71,i:['Central multimídia','Piloto automático']},montana:{d:1,r:3,p:27,i:['Central multimídia','Capota marítima']},nivus:{d:2,r:4,p:46,i:['Central multimídia','Piloto automático']},pulse:{d:1,r:3,p:15,i:['Central multimídia','Câmera de ré']},onix:{d:2,r:5,p:63,i:['Central multimídia','Sensor de ré']},cross:{d:1,r:4,p:31,i:['Central multimídia','Piloto automático']},duster:{d:1,r:4,p:40,i:['Central multimídia','Câmera de ré']}};
+kicks:{p:18,i:['Central multimídia','Câmera de ré']},hb20:{p:9,i:['Central multimídia','Câmera de ré']},kwid:{p:34,i:['Central multimídia']},fastback:{p:22,i:['Central multimídia','Câmera de ré']},polo:{p:12,i:['Som com Bluetooth']},corolla:{p:71,i:['Central multimídia','Piloto automático']},montana:{p:27,i:['Central multimídia','Capota marítima']},nivus:{p:46,i:['Central multimídia','Piloto automático']},pulse:{p:15,i:['Central multimídia','Câmera de ré']},onix:{p:63,i:['Central multimídia','Sensor de ré']},cross:{p:31,i:['Central multimídia','Piloto automático']},duster:{p:40,i:['Central multimídia','Câmera de ré']}};
 const ET=['Pedido recebido','Visita e test drive','Análise do banco','Contrato e documentos','Carro entregue'];
 const $=i=>document.getElementById(i),R=n=>'R$\u00a0'+Math.round(n).toLocaleString('pt-BR'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,num=t=>+String(t).replace(/\D/g,'')||0,fmt=n=>Math.round(n).toLocaleString('pt-BR'),esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),mai=t=>t[0].toUpperCase()+t.slice(1),pl=(n,a,b)=>n+' '+(n==1?a:b),fmtT=t=>String(t).replace('.',',');
 const minE=p=>Math.ceil(p*MIN);
@@ -44,7 +44,7 @@ const baixa=(nome,tipo,txt)=>{const a=document.createElement('a');a.href=URL.cre
 const copia=(t,ok,no)=>{try{navigator.clipboard.writeText(t).then(ok,no)}catch{no&&no()}};
 
 /* ---------- carros ---------- */
-const cds=[...document.querySelectorAll('.cd')],CS=cds.map(e=>{const i=e.querySelector('.fo img').src,s=e.dataset.s||i.split('/').pop().split('.')[0];return{...e.dataset,s,e,p0:+e.dataset.p,p:+e.dataset.p,i,f:[...e.querySelectorAll('.nj img')].map(x=>[x.src,x.alt]),x:EX[s]||{d:1,r:1,p:0,i:[]}}}),N=CS.length,mod=(a,n)=>((a%n)+n)%n,kmN=c=>num(c.k),porS=s=>CS.find(c=>c.s===s);
+const cds=[...document.querySelectorAll('.cd')],CS=cds.map(e=>{const i=e.querySelector('.fo img').src,s=e.dataset.s||i.split('/').pop().split('.')[0];return{...e.dataset,s,e,p0:+e.dataset.p,p:+e.dataset.p,i,f:[...e.querySelectorAll('.nj img')].map(x=>[x.src,x.alt]),x:EX[s]||{p:0,i:[]}}}),N=CS.length,mod=(a,n)=>((a%n)+n)%n,kmN=c=>num(c.k),porS=s=>CS.find(c=>c.s===s);
 const sit=c=>{const x=bd.car[c.s]||{};return x.st==='reservado'&&x.ate&&x.ate<Date.now()?'':x.st||''};
 const precos=()=>CS.forEach(c=>{c.p=bd.car[c.s]?.p||c.p0;c.e.querySelector('.r strong').textContent=R(c.p)});
 const HE=$('hf').querySelector('svg').outerHTML;let cmp=[];
@@ -74,21 +74,20 @@ const tot=()=>Math.min(ent+usa,CS[at].p),comoE=()=>usa?(ent?`usado de ${R(usa)} 
 const calc=()=>{const c=CS[at],e=tot(),n=+$('sm').value,t=taxa(),f=c.p-e,z=fin(f,n,t),bl=e<minE(c.p);$('se').min=MIN*100;$('si').classList.toggle('bl',bl);$('bz').hidden=bl||!f;$('di').textContent=bl?'Consultar os bancos':'Quero esta proposta';
 if(bl){$('se').value=MIN*100;$('sp').textContent=`Entrada mínima: ${R(minE(c.p))}`;$('st2').textContent=`É ${MIN*100}% do valor do carro. Com ${R(e)}, faltam ${R(minE(c.p)-e)}, a aprovação fica mais difícil e os juros podem subir. Deixe seu WhatsApp e a loja consulta os bancos para você.`;$('fp').textContent=R(c.p);$('fs').textContent=`faltam ${R(minE(c.p)-e)} de entrada`;return}
 $('se').value=e/c.p*100;$('sp').textContent=f?`${n}x de ${R(z.p)}`:'À vista, sem parcela';$('fp').textContent=f?`${n}x de ${R(z.p)}`:R(c.p);$('fs').textContent=f?`entrada de ${R(e)}`:'à vista';
-const q=f?cet(f,z.p,n):0;$('cu').hidden=!f;$('st2').textContent=f?`Com todos os custos do contrato. CET de ${pct(q)} ao mês (${pct(Math.pow(1+q,12)-1)} ao ano).`:'';$('c1').textContent=R(f);$('c2').textContent=R(z.iof);$('c3').textContent=R(z.F);$('c4').textContent=R(z.T-z.F);$('c5').textContent=R(z.T);$('c6').textContent=R(z.T+e);
-$('pzb').innerHTML=[24,36,48,60].map(k=>{const y=fin(f,k,t);return`<tr class="${k==n?'at':''}"><td><button data-k="${k}">${k}x</button></td><td>${R(y.p)}</td><td>${R(y.T)}</td></tr>`}).join('')};
+const q=f?cet(f,z.p,n):0;$('st2').textContent=f?`Já com juros, IOF e tarifas. CET de ${pct(q)} ao mês (${pct(Math.pow(1+q,12)-1)} ao ano).`:'';$('pzb').innerHTML=[24,36,48,60].map(k=>{const y=fin(f,k,t);return`<tr class="${k==n?'at':''}"><td><button data-k="${k}">${k}x</button></td><td>${R(y.p)}</td><td>${R(y.T)}</td></tr>`}).join('')};
 const simulou=()=>{calc();if(!jaSim){jaSim=1;conta('sim')}};
 $('pzb').onclick=e=>{const b=e.target.closest('button');if(b){$('sm').value=b.dataset.k;simulou()}};
 function doLink(){const m=location.hash.match(/^#carro\/(\w+)/);if(!m)return;history.replaceState(null,'',location.href.split('#')[0]);const i=CS.findIndex(c=>c.s===m[1]);if(i>=0)abre(i)}
 const url=s=>location.href.split('#')[0]+'#carro/'+s;
 function abre(i){at=i;const c=CS[i],st=sit(c);$('dn').textContent=c.n;$('dp').textContent=R(c.p)+(st?', '+st:'');$('dt').style.setProperty('--dt',c.t);$('dl').innerHTML=[['Ano',c.a],['Quilometragem',c.k+' km'],['Câmbio',c.c],['Tipo',c.y],['Cor',c.o],['Combustível',c.u]].map(x=>`<div><dt>${x[0]}</dt><dd>${esc(mai(x[1]))}</dd></div>`).join('');$('dm').innerHTML=[[c.i,'Recorte'],...c.f].map((f,j)=>`<button data-j="${j-1}" aria-label="${esc(f[1])}"><img src="${f[0]}" alt=""></button>`).join('');
-$('hi').innerHTML=[['Laudo cautelar','Aprovado'],['Leilão ou sinistro','Nada consta'],['Multas e débitos','Nada consta'],['Donos anteriores',c.x.d],['Revisões registradas',c.x.r]].map((x,j)=>`<li><span>${x[0]}</span><b class="${j<3?'ok':''}">${x[1]}</b></li>`).join('');$('eq').innerHTML=[...IT,...c.x.i].map(x=>`<li><b class="ok">${x}</b></li>`).join('');
+$('eq').innerHTML=[...IT,...c.x.i].map(x=>`<li><b class="ok">${x}</b></li>`).join('');
 foto(-1);ent=Math.min(num($('fe').value)||c.p*.3,c.p*.9);$('ev').value=fmt(ent);$('us').value=usa?fmt(usa):'';jaSim=0;conta('ficha');bd.v[c.s]=(bd.v[c.s]||0)+1;grava();calc();favs();$('br').disabled=!!st;$('br').textContent=st?mai(st):'Reservar por 24 horas';$('fx').hidden=st==='vendido';
 abreD('dt','#carro/'+c.s);$('dt').scrollTop=0;if(!still)$('df').animate([{transform:'translateX(-60%)',opacity:0},{transform:'none',opacity:1}],{duration:750,easing:'cubic-bezier(.12,.86,.22,1)'})}
 $('dm').onclick=e=>{const b=e.target.closest('button');if(b)foto(+b.dataset.j)};
 $('se').oninput=()=>{ent=Math.max(0,Math.ceil(CS[at].p*$('se').value/100/100)*100-usa);$('ev').value=fmt(ent);simulou()};
 $('ev').oninput=()=>{ent=num($('ev').value);$('ev').value=ent?fmt(ent):'';simulou()};$('ev').onblur=()=>{ent=Math.min(ent,CS[at].p);$('ev').value=fmt(ent);calc()};
 $('us').oninput=()=>{usa=Math.min(num($('us').value),9999999);$('us').value=usa?fmt(usa):'';simulou()};
-$('tx').oninput=$('sm').onchange=simulou;[['k1','cad'],['k2','ava'],['k3','reg'],['k4','seg']].forEach(([i,k])=>{$(i).oninput=()=>{const n=num($(i).value);$(i).value=n?fmt(n):'';CU[k]=n;simulou()};$(i).onblur=()=>$(i).value=fmt(CU[k])});
+$('tx').oninput=$('sm').onchange=simulou;
 $('dt').addEventListener('close',()=>{filtra();act=-1;roda()});$('dx').onclick=()=>fecha('dt');$('di').onclick=()=>quero(at,1);$('af').onclick=()=>favorita(CS[at].s);
 $('as').onclick=()=>{const c=CS[at],u=url(c.s),t=`${c.n} ${c.a}, ${R(c.p)}`;const cp=()=>copia(t+' '+u,()=>avisa('Link do carro copiado'),()=>avisa(u));if(navigator.share)navigator.share({title:t,text:t,url:u}).catch(e=>e.name==='AbortError'||cp());else cp()};
 $('bv').onclick=()=>visita(at);$('br').onclick=()=>{const c=CS[at];pede({tp:'reserva',t:'Reserve por 24 horas',r:`${c.n} ${c.a}, ${R(c.p)}.`,ob:'Sem pagamento. A loja segura o carro para você até amanhã.',c:c.n+' '+c.a,k:c.s,s:'Reserva de 24 horas',m:`Quero reservar o ${c.n} ${c.a}, de ${R(c.p)}, por 24 horas.`,b:'Reservar'})};
@@ -108,7 +107,7 @@ $('zb').onclick=$('df').onclick=amplia;$('zz').addEventListener('close',()=>{if(
 
 /* ---------- comparar ---------- */
 const compara=()=>{const A=cmp.map(porS),e=num($('fe').value),mel=(f)=>{const v=A.map(f),m=Math.min(...v);return v.map(x=>x===m&&v.filter(y=>y===m).length<A.length)};const li=(t,f,b)=>`<tr class="rl"><td colspan="${A.length}">${t}</td></tr><tr>${A.map((c,i)=>`<td class="${b&&b[i]?'me':''}">${f(c)}</td>`).join('')}</tr>`;
-$('cmt').innerHTML=`<table><thead><tr>${A.map(c=>`<th><img src="${c.i}" alt="" style="background:${c.t}">${esc(c.n)}</th>`).join('')}</tr></thead><tbody>${li('Preço',c=>R(c.p),mel(c=>c.p))}${li(`48x com ${R(e)} de entrada`,c=>e<minE(c.p)?'Falta entrada':c.p>e?R(parc(c.p-e,48)):'À vista')}${li('Ano',c=>c.a,mel(c=>-c.a))}${li('Quilometragem',c=>c.k+' km',mel(kmN))}${li('Câmbio',c=>mai(c.c))}${li('Combustível',c=>c.u)}${li('Tipo',c=>c.y)}${li('Donos anteriores (exemplo)',c=>c.x.d,mel(c=>c.x.d))}<tr>${A.map(c=>`<td><button class="lk" data-s="${c.s}">Ver e simular</button></td>`).join('')}</tr></tbody></table>`;abreD('cm')};
+$('cmt').innerHTML=`<table><thead><tr>${A.map(c=>`<th><img src="${c.i}" alt="" style="background:${c.t}">${esc(c.n)}</th>`).join('')}</tr></thead><tbody>${li('Preço',c=>R(c.p),mel(c=>c.p))}${li(`48x com ${R(e)} de entrada`,c=>e<minE(c.p)?'Falta entrada':c.p>e?R(parc(c.p-e,48)):'À vista')}${li('Ano',c=>c.a,mel(c=>-c.a))}${li('Quilometragem',c=>c.k+' km',mel(kmN))}${li('Câmbio',c=>mai(c.c))}${li('Combustível',c=>c.u)}${li('Tipo',c=>c.y)}<tr>${A.map(c=>`<td><button class="lk" data-s="${c.s}">Ver e simular</button></td>`).join('')}</tr></tbody></table>`;abreD('cm')};
 $('cmt').onclick=e=>{const b=e.target.closest('button');if(b){const i=CS.findIndex(c=>c.s===b.dataset.s);fecha('cm');if(pilha.includes('dt'))fecha('dt');setTimeout(()=>abre(i),160)}};$('cz').onclick=()=>{cmp=[];flut();fecha('cm')};
 
 /* ---------- pedido, visita e reserva ---------- */
