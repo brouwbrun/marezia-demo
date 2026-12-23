@@ -64,3 +64,7 @@ html:not(.js) #dono,html:not(.js) #visita .r{display:none}
 @media(max-width:1000px){header a{white-space:nowrap}header a:not([href="#estoque"]):not([href="#dono"]){display:none}}
 @media(max-width:760px){header{gap:14px}header b{font-size:min(23px,calc(262px/var(--nl,7)))}}
 #vv{background:#f4c430;color:#111;display:grid;place-items:center;text-decoration:none}#vv:hover{background:#fff}
+/* fotos em tela cheia */
+.vf{position:relative}#df{cursor:zoom-in}#zb{position:absolute;left:14px;top:14px;z-index:1;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;background:#fff;color:#131415;border-radius:3px;font-weight:650;font-size:15px}#zb:hover{background:#f4c430}#zb svg{width:18px;fill:none;stroke:currentColor;stroke-width:2.2}
+#zz{width:100vw;height:100dvh;max-width:none;max-height:none;background:none;overflow:hidden}#zz .pswp{--pswp-icon-color:#fff;--pswp-icon-color-secondary:#131415}#zz .pswp__counter{font-size:16px;font-weight:650;opacity:1;text-shadow:none}#zz .pswp__button{opacity:1}.pswp__leg{position:absolute;left:0;right:0;bottom:calc(20px + env(safe-area-inset-bottom));text-align:center;color:#fff;font-weight:650;font-size:17px;pointer-events:none}
+#zz .pswp{--pswp-bg:color-mix(in srgb,var(--zc,#131415) 70%,#000);--pswp-placeholder-bg:transparent}.pswp__leg{left:50%;right:auto;translate:-50% 0;background:#131415cc;padding:5px 14px;border-radius:3px;white-space:nowrap}

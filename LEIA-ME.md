@@ -17,6 +17,7 @@ Cole isto junto com o arquivo .zip:
 | `site.js` | Funcionamento do site e do painel do dono |
 | `og.jpg` | Imagem que aparece ao mandar o link no WhatsApp |
 | `carros/`, `fotos/`, `fontes/` | Carros recortados, fotos e letra Saira |
+| `photoswipe/` | Galeria em tela cheia com zoom (PhotoSwipe, licença MIT) |
 | `offline/marezia-offline.html` | O site em um arquivo só, para mostrar sem internet. Não vai para a Vercel |
 
 ## Mostrar para um lojista
