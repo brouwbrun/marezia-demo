@@ -91,3 +91,4 @@ dl div:first-child{grid-column:1/-1}.it{display:grid;grid-template-columns:1fr 1
 @media(max-width:800px){.l1,.l2{grid-template-columns:minmax(0,1fr)}.l1 .pv{order:-1}#lo .l1{padding-top:16px}.l2 img{max-width:260px}#df2 .bt,.l2 .bt,.l3 .bt{width:100%}}
 .rv{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:8px}.rv .bt{min-height:40px;padding:0 14px;font-size:14px;width:auto}.rv .lk{min-height:40px}
 #lj select{width:100%}
+@media(min-width:861px) and (max-width:1240px){#fx{gap:10px}#fx b{font-size:17px;white-space:nowrap}.fi #fx .bt{padding:0 12px;font-size:15px;flex:none;white-space:nowrap}}
